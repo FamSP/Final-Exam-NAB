@@ -29,7 +29,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/user/", userRouter);
-app.use("/api/v1/tasks/", taskRouter);
+app.use("/api/v1/tasks", taskRouter);
 //connect to DB
 if (!MONGODB) {
   console.log("No MONGODB URL found in .env");
