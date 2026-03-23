@@ -87,6 +87,26 @@ const deleteTask = async (req, res) => {
   }
 };
 
-const taskController = { createTask, getTasks, updateTask, deleteTask };
+// 5. ดึงงานเดียว (GET /tasks/:id)
+const getTaskById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const task = await Task.findOne({ _id: id, owner: req.user._id });
+
+    if (!task) {
+      return res
+        .status(404)
+        .json({ message: "Task not found or unauthorized" });
+    }
+
+    res.status(200).json(task);
+  } catch (error) {
+    res
+      .status(500)
+      .json({ message: "Error while fetching task", error: error.message });
+  }
+};
+
+const taskController = { createTask, getTasks, getTaskById, updateTask, deleteTask };
 
 module.exports = taskController;

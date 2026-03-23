@@ -7,6 +7,8 @@ import { Toaster } from "react-hot-toast";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
+import TaskDetailPage from "./pages/TaskDetailPage";
+import EditTaskPage from "./pages/EditTaskPage";
 
 function App() {
   const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
@@ -29,6 +31,14 @@ function App() {
         <Route
           path="/"
           element={authUser ? <HomePage /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/task/:id"
+          element={authUser ? <TaskDetailPage /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/edit-task/:id"
+          element={authUser ? <EditTaskPage /> : <Navigate to="/login" />}
         />
         <Route
           path="/signup"
