@@ -198,7 +198,7 @@ const checkAuth = async (req, res) => {
   console.log("Checking auth ....");
 
   try {
-    res.status(200).json(req.user);
+    res.status(200).json(req.user || null);
   } catch (error) {
     res
       .status(500)

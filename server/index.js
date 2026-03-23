@@ -13,12 +13,10 @@ const PORT = process.env.PORT;
 const BASE_URL = process.env.BASE_URL;
 const MONGODB = process.env.MONGODB;
 
-app.get("/", (req, res) => {
-  res.send("Welcome to Final Exam");
-});
+// Apply CORS middleware FIRST, before any routes
 app.use(
   cors({
-    origin: [BASE_URL],
+    origin: BASE_URL,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization", "x-access-token"],
     credentials: true,
@@ -27,6 +25,10 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.get("/", (req, res) => {
+  res.send("Welcome to Final Exam");
+});
 
 app.use("/api/v1/user/", userRouter);
 app.use("/api/v1/tasks", taskRouter);

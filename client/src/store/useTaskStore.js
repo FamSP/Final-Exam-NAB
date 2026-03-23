@@ -10,7 +10,7 @@ export const useTaskStore = create((set) => ({
   fetchTasks: async () => {
     set({ isLoading: true });
     try {
-      const res = await axiosInstance.get("/task");
+      const res = await axiosInstance.get("/tasks");
       set({ tasks: res.data });
     } catch (error) {
       toast.error(error.response.data.message || "ไม่สามารถดึงข้อมูลงานได้");
@@ -22,7 +22,7 @@ export const useTaskStore = create((set) => ({
   // สร้างงานใหม่ (POST /task)
   createTask: async (taskData) => {
     try {
-      const res = await axiosInstance.post("/task", taskData);
+      const res = await axiosInstance.post("/tasks", taskData);
       set((state) => ({ tasks: [res.data, ...state.tasks] }));
       toast.success("สร้างงานสำเร็จ");
     } catch (error) {
@@ -33,7 +33,7 @@ export const useTaskStore = create((set) => ({
   // อัปเดตงาน (PUT /task/:id)
   updateTask: async (id, updateData) => {
     try {
-      const res = await axiosInstance.put(`/task/${id}`, updateData);
+      const res = await axiosInstance.put(`/tasks/${id}`, updateData);
       set((state) => ({
         tasks: state.tasks.map((t) => (t._id === id ? res.data : t)),
       }));
@@ -46,7 +46,7 @@ export const useTaskStore = create((set) => ({
   // ลบงาน (DELETE /task/:id)
   deleteTask: async (id) => {
     try {
-      await axiosInstance.delete(`/task/${id}`);
+      await axiosInstance.delete(`/tasks/${id}`);
       set((state) => ({
         tasks: state.tasks.filter((t) => t._id !== id),
       }));

@@ -25,8 +25,8 @@ export const useAuthStore = create((set) => ({
       const res = await axiosInstance.post("/user/login", data);
       set({ authUser: res.data });
       toast.success("เข้าสู่ระบบสำเร็จ");
-    } catch (error) {
-      toast.error(error.response.data.message || "เกิดข้อผิดพลาด");
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "เกิดข้อผิดพลาด");
     }
   },
 
@@ -36,8 +36,8 @@ export const useAuthStore = create((set) => ({
       const res = await axiosInstance.post("/user/signup", data);
       set({ authUser: res.data });
       toast.success("สมัครสมาชิกสำเร็จ");
-    } catch (error) {
-      toast.error(error.response.data.message || "สมัครสมาชิกไม่สำเร็จ");
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "สมัครสมาชิกไม่สำเร็จ");
     } finally {
       set({ isSigningUp: false });
     }
@@ -49,8 +49,8 @@ export const useAuthStore = create((set) => ({
       await axiosInstance.post("/user/logout");
       set({ authUser: null });
       toast.success("ออกจากระบบแล้ว");
-    } catch (error) {
-      toast.error(error.response.data.message || "Logout ไม่สำเร็จ");
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Logout ไม่สำเร็จ");
     }
   },
 }));
